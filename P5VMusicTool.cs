@@ -45,12 +45,46 @@ namespace P5VMusicTool
             */
 
             int i = 0;
-            foreach(var dest in currentProject.Destinations)
+            foreach (var dest in currentProject.Destinations)
             {
                 dest.InternalID = i;
                 i++;
             }
-                
+
+        }
+
+        private void AddAllDestToDefaults_Click(object sender, EventArgs e)
+        {
+            var defaultNormalDest = currentProject.Destinations.First(x => x.Name == "Last Surprise (Default Normal BGM)");
+            var defaultAmbushDest = currentProject.Destinations.First(x => x.Name == "Take Over (Default Ambush BGM)");
+            var defaultPinchDest = currentProject.Destinations.First(x => x.Name == "Default Pinch BGM");
+            var defaultVictoryDest = currentProject.Destinations.First(x => x.Name == "Triumph");
+
+            foreach (var coll in currentProject.Collections)
+            {
+                foreach (var song in coll.Songs)
+                {
+                    if (song.DestinationIDs.Any(x => currentProject.Destinations.First(y => y.InternalID == x).NormalBattle))
+                    {
+                        if (!song.DestinationIDs.Any(x => x == defaultNormalDest.InternalID))
+                            song.DestinationIDs.Add(defaultNormalDest.InternalID);
+                    }
+
+                    if (song.DestinationIDs.Any(x => currentProject.Destinations.First(y => y.InternalID == x).AmbushBattle))
+                    {
+                        if (!song.DestinationIDs.Any(x => x == defaultAmbushDest.InternalID))
+                            song.DestinationIDs.Add(defaultAmbushDest.InternalID);
+                    }
+
+                    if (song.DestinationIDs.Any(x => currentProject.Destinations.First(y => y.InternalID == x).BattleVictory))
+                    {
+                        if (!song.DestinationIDs.Any(x => x == defaultVictoryDest.InternalID))
+                            song.DestinationIDs.Add(defaultVictoryDest.InternalID);
+                    }
+                }
+            }
+
+            MessageBox.Show("Songs with battle destinations have been added to the default battle destinations.");
         }
     }
 }

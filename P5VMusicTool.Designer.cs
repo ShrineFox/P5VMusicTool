@@ -45,6 +45,7 @@
             removeDestinationToolStripMenuItem = new ToolStripMenuItem();
             addDestToCurrentSongToolStripMenuItem = new ToolStripMenuItem();
             removeDestFromCurrentSongToolStripMenuItem = new ToolStripMenuItem();
+            addAllDestToDefaultsToolStripMenuItem = new ToolStripMenuItem();
             tabControl_Main = new TabControl();
             tabPage_Songs = new TabPage();
             splitContainer1 = new SplitContainer();
@@ -161,7 +162,7 @@
             // 
             // editToolStripMenuItem
             // 
-            editToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addCollectionToolStripMenuItem, removeCollectionToolStripMenuItem, addSongToolStripMenuItem, removeSongToolStripMenuItem, addDestinationToolStripMenuItem, removeDestinationToolStripMenuItem, addDestToCurrentSongToolStripMenuItem, removeDestFromCurrentSongToolStripMenuItem });
+            editToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addCollectionToolStripMenuItem, removeCollectionToolStripMenuItem, addSongToolStripMenuItem, removeSongToolStripMenuItem, addDestinationToolStripMenuItem, removeDestinationToolStripMenuItem, addDestToCurrentSongToolStripMenuItem, removeDestFromCurrentSongToolStripMenuItem, addAllDestToDefaultsToolStripMenuItem });
             editToolStripMenuItem.Name = "editToolStripMenuItem";
             editToolStripMenuItem.Size = new Size(49, 24);
             editToolStripMenuItem.Text = "Edit";
@@ -221,6 +222,13 @@
             removeDestFromCurrentSongToolStripMenuItem.Size = new Size(306, 26);
             removeDestFromCurrentSongToolStripMenuItem.Text = "Remove Dest from Current Song";
             removeDestFromCurrentSongToolStripMenuItem.Click += RemoveDestFromCurrentSong_Click;
+            // 
+            // addAllDestToDefaultsToolStripMenuItem
+            // 
+            addAllDestToDefaultsToolStripMenuItem.Name = "addAllDestToDefaultsToolStripMenuItem";
+            addAllDestToDefaultsToolStripMenuItem.Size = new Size(306, 26);
+            addAllDestToDefaultsToolStripMenuItem.Text = "Add All Dest To Defaults";
+            addAllDestToDefaultsToolStripMenuItem.Click += AddAllDestToDefaults_Click;
             // 
             // tabControl_Main
             // 
@@ -778,5 +786,6 @@
         private NumericUpDown num_CueID;
         private ToolStripMenuItem moveUpToolStripMenuItem;
         private ToolStripMenuItem moveDownToolStripMenuItem;
+        private ToolStripMenuItem addAllDestToDefaultsToolStripMenuItem;
     }
 }
