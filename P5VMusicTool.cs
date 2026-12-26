@@ -9,9 +9,17 @@ namespace P5VMusicTool
         public P5VMusicTool()
         {
             InitializeComponent();
-            LoadDefaultProject();
             SetupCollectionListBox();
             SetupDestinationsListBox();
+            AutoLoadDefaultJson();
+        }
+
+        private void AutoLoadDefaultJson()
+        {
+            if (File.Exists("../DefaultMusic.json"))
+            {
+                LoadProject("../DefaultMusic.json");
+            }
         }
 
         private void Import_Click(object sender, EventArgs e)
@@ -86,5 +94,17 @@ namespace P5VMusicTool
 
             MessageBox.Show("Songs with battle destinations have been added to the default battle destinations.");
         }
+
+        private void AssignSongToDest_Click(object sender, EventArgs e)
+        {
+            AddSongToSelectedDestination();
+        }
+
+        private void AssignDestToSong_Click(object sender, EventArgs e)
+        {
+            AddDestinationToSelectedSong();
+        }
+
+        
     }
 }

@@ -91,20 +91,40 @@ namespace P5VMusicTool
 
             Destination selectedDestination = currentProject.Destinations.First(x => x.InternalID.Equals(selectedDestinationID));
             listBox_Destinations.SelectedItem = selectedDestination;
-            tabControl_Main.SelectedIndex = 1; // switch to Destinations tab
         }
 
         //
         // Destinations Tab
         //
 
+        private void DestinationSongs_DoubleClick(object sender, EventArgs e)
+        {
+            Song selectedDestSong = (Song)listBox_DestinationSongs.SelectedItem;
+            if (selectedDestSong == null)
+                return;
+
+            if (!currentProject.Collections.Any(x => x.Songs.Any(y => y.Name == selectedDestSong.Name)))
+                return;
+
+            SongCollection newSelectedCollection = currentProject.Collections.First(x => x.Songs.Any(y => y.Name == selectedDestSong.Name));
+            listBox_Collections.SelectedItem = newSelectedCollection;
+
+            Song newSelectedSong = newSelectedCollection.Songs.First(x => x.Name == selectedDestSong.Name);
+            listBox_Songs.SelectedItem = newSelectedSong;
+        }
+
         BindingSource bs_Destinations = new BindingSource();
+        BindingSource bs_DestinationSongs = new BindingSource();
 
         private void SetupDestinationsListBox()
         {
             bs_Destinations.DataSource = currentProject.Destinations;
             listBox_Destinations.DataSource = bs_Destinations;
             listBox_Destinations.DisplayMember = "Name";
+
+            bs_DestinationSongs.DataSource = new List<Song>();
+            listBox_DestinationSongs.DataSource = bs_DestinationSongs;
+            listBox_DestinationSongs.DisplayMember = "Name";
 
             if (currentProject.Destinations.Count > 0)
                 listBox_Destinations.SelectedIndex = 0;
@@ -140,6 +160,16 @@ namespace P5VMusicTool
             SetDestChk_PinchBattle();
             SetDestChk_BattleTalk();
             SetDestChk_BattleVictory();
+            UpdateDestinationSongs(selectedDestination);
+        }
+
+        private void UpdateDestinationSongs(Destination selectedDestination)
+        {
+            bs_DestinationSongs.DataSource = currentProject.Collections
+                .SelectMany(collection => collection.Songs)
+                .Where(song => song.DestinationIDs.Contains(selectedDestination.InternalID))
+                .ToList();
+            bs_DestinationSongs.ResetBindings(false); // update UI
         }
 
         private void ListBox_KeyDown(object sender, KeyEventArgs e)

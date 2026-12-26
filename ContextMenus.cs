@@ -94,12 +94,25 @@ namespace P5VMusicTool
             if (!selectedSong.DestinationIDs.Any(x => x.Equals(selectedDestination.InternalID)))
             {
                 selectedSong.DestinationIDs.Add(selectedDestination.InternalID);
+                UpdateDestinationSongs(selectedDestination);
                 bs_SongDestinations.DataSource = selectedSong.DestinationIDs;
                 if (updateUI)
                 {
                     bs_SongDestinations.ResetBindings(false); // update UI
-                    tabControl_Main.SelectedIndex = 0; // switch to Songs tab
                 }
+            }
+        }
+
+        private void AddSongToSelectedDestination()
+        {
+            Song selectedSong = (Song)listBox_Songs.SelectedItem;
+            Destination selectedDestination = (Destination)listBox_Destinations.SelectedItem;
+            if (selectedSong == null || selectedDestination == null) return;
+
+            if (!selectedSong.DestinationIDs.Any(x => x.Equals(selectedDestination.InternalID)))
+            {
+                selectedSong.DestinationIDs.Add(selectedDestination.InternalID);
+                UpdateDestinationSongs(selectedDestination);
             }
         }
 
@@ -116,8 +129,13 @@ namespace P5VMusicTool
         private void RemoveDestinationFromSelectedSong()
         {
             Song selectedSong = (Song)listBox_Songs.SelectedItem;
-            selectedSong.DestinationIDs.RemoveAll(x => x.Equals((int)listBox_SongDestinations.SelectedItem));
+            int selectedDestinationID = (int)listBox_SongDestinations.SelectedItem;
+            selectedSong.DestinationIDs.RemoveAll(x => x.Equals(selectedDestinationID));
             bs_SongDestinations.ResetBindings(false); // update UI
+
+            Destination selectedDestination = (Destination)listBox_Destinations.SelectedItem;
+            if (selectedDestination != null && selectedDestination.InternalID == selectedDestinationID)
+                UpdateDestinationSongs(selectedDestination);
         }
 
         private void CreateDestination_Click(object sender, EventArgs e)
@@ -143,7 +161,6 @@ namespace P5VMusicTool
                 }
             }
             bs_Destinations.ResetBindings(false); // update UI
-            tabControl_Main.SelectedIndex = 1; // switch to Destinations tab
             listBox_Destinations.SelectedIndex = listBox_Destinations.Items.Count - 1; // select newly created destination
         }
 

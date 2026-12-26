@@ -16,14 +16,6 @@ namespace P5VMusicTool
             SetupDestinationsListBox();
         }
 
-        private void LoadDefaultProject()
-        {
-            if (File.Exists("Music.json"))
-            {
-                LoadProject("Music.json");
-            }
-        }
-
         private void LoadProject(string jsonPath)
         {
             string json = File.ReadAllText(jsonPath);
