@@ -238,5 +238,45 @@ namespace P5VMusicTool
         {
             MoveSelectedItem(1);
         }
+
+        private void AssignSongToDest_Click(object sender, EventArgs e)
+        {
+            AddSongToSelectedDestination();
+        }
+
+        private void AssignDestToSong_Click(object sender, EventArgs e)
+        {
+            AddDestinationToSelectedSong();
+        }
+
+        private void SetExtBGMPath_Click(object sender, EventArgs e)
+        {
+            SetExtractedBGMPath();
+        }
+
+        private void SetExtractedBGMPath()
+        {
+            FolderBrowserDialog folderBrowser = new FolderBrowserDialog();
+            folderBrowser.Description = "Select folder with extracted files from BGM.AWB";
+            folderBrowser.UseDescriptionForTitle = true;
+
+            var rslt = folderBrowser.ShowDialog();
+            if (rslt == DialogResult.OK && !string.IsNullOrWhiteSpace(folderBrowser.SelectedPath))
+            {
+                currentProject.ExtractedBGMPath = folderBrowser.SelectedPath;
+                MessageBox.Show("Extracted BGM path set successfully." +
+                    "\r\nYou can now playback destinaton songs using Foobar2000 + vgmstream plugin.");
+            }
+        }
+
+        private void PlayNewSong_Click(object sender, EventArgs e)
+        {
+            PlaySongInFoobar(false);
+        }
+
+        private void PlayOGP5Track_Click(object sender, EventArgs e)
+        {
+            PlaySongInFoobar(true);
+        }
     }
 }

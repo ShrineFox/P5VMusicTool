@@ -63,7 +63,11 @@ namespace P5VMusicTool
         public class Project
         {
             [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+            public string ExtractedBGMPath { get; set; } = "";
+
+            [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
             public List<SongCollection> Collections { get; set; } = new List<SongCollection>();
+
             [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
             public List<Destination> Destinations { get; set; } = new List<Destination>();
         }
@@ -110,6 +114,9 @@ namespace P5VMusicTool
             public bool BattleTalk { get; set; } = false;
             [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
             public bool BattleVictory { get; set; } = false;
+            [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+            public string YTLink { get; set; } = "";
+            
         }
     }
 }

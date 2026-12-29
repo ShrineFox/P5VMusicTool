@@ -36,6 +36,7 @@
             loadProjectToolStripMenuItem = new ToolStripMenuItem();
             saveProjectToolStripMenuItem = new ToolStripMenuItem();
             generateBGMToolStripMenuItem = new ToolStripMenuItem();
+            setExtractedBGMPathToolStripMenuItem = new ToolStripMenuItem();
             editToolStripMenuItem = new ToolStripMenuItem();
             addCollectionToolStripMenuItem = new ToolStripMenuItem();
             removeCollectionToolStripMenuItem = new ToolStripMenuItem();
@@ -60,6 +61,7 @@
             listBox_Collections = new ListBox();
             groupBox_SelectedSongProps = new GroupBox();
             tlp_Songs = new TableLayoutPanel();
+            btn_PlaySong = new Button();
             groupBox_SongDests = new GroupBox();
             listBox_SongDestinations = new ListBox();
             groupBox1 = new GroupBox();
@@ -76,6 +78,7 @@
             listBox_Destinations = new ListBox();
             groupBox_SelectedDestinationProps = new GroupBox();
             tableLayoutPanel_Dest = new TableLayoutPanel();
+            btn_PlayDestSong = new Button();
             groupBox_DestSongs = new GroupBox();
             listBox_DestinationSongs = new ListBox();
             groupBox3 = new GroupBox();
@@ -139,7 +142,7 @@
             // 
             // fileToolStripMenuItem
             // 
-            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { newProjectToolStripMenuItem, loadProjectToolStripMenuItem, saveProjectToolStripMenuItem, generateBGMToolStripMenuItem });
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { newProjectToolStripMenuItem, loadProjectToolStripMenuItem, saveProjectToolStripMenuItem, generateBGMToolStripMenuItem, setExtractedBGMPathToolStripMenuItem });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(46, 24);
             fileToolStripMenuItem.Text = "File";
@@ -147,29 +150,36 @@
             // newProjectToolStripMenuItem
             // 
             newProjectToolStripMenuItem.Name = "newProjectToolStripMenuItem";
-            newProjectToolStripMenuItem.Size = new Size(188, 26);
+            newProjectToolStripMenuItem.Size = new Size(256, 26);
             newProjectToolStripMenuItem.Text = "New Project";
             newProjectToolStripMenuItem.Click += NewProject_Click;
             // 
             // loadProjectToolStripMenuItem
             // 
             loadProjectToolStripMenuItem.Name = "loadProjectToolStripMenuItem";
-            loadProjectToolStripMenuItem.Size = new Size(188, 26);
+            loadProjectToolStripMenuItem.Size = new Size(256, 26);
             loadProjectToolStripMenuItem.Text = "Load Project";
             loadProjectToolStripMenuItem.Click += LoadProject_Click;
             // 
             // saveProjectToolStripMenuItem
             // 
             saveProjectToolStripMenuItem.Name = "saveProjectToolStripMenuItem";
-            saveProjectToolStripMenuItem.Size = new Size(188, 26);
+            saveProjectToolStripMenuItem.Size = new Size(256, 26);
             saveProjectToolStripMenuItem.Text = "Save Project";
             saveProjectToolStripMenuItem.Click += SaveProject_Click;
             // 
             // generateBGMToolStripMenuItem
             // 
             generateBGMToolStripMenuItem.Name = "generateBGMToolStripMenuItem";
-            generateBGMToolStripMenuItem.Size = new Size(188, 26);
+            generateBGMToolStripMenuItem.Size = new Size(256, 26);
             generateBGMToolStripMenuItem.Text = "Generate BGM";
+            // 
+            // setExtractedBGMPathToolStripMenuItem
+            // 
+            setExtractedBGMPathToolStripMenuItem.Name = "setExtractedBGMPathToolStripMenuItem";
+            setExtractedBGMPathToolStripMenuItem.Size = new Size(256, 26);
+            setExtractedBGMPathToolStripMenuItem.Text = "Set Extracted BGM Path...";
+            setExtractedBGMPathToolStripMenuItem.Click += SetExtBGMPath_Click;
             // 
             // editToolStripMenuItem
             // 
@@ -383,6 +393,7 @@
             tlp_Songs.ColumnCount = 2;
             tlp_Songs.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tlp_Songs.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tlp_Songs.Controls.Add(btn_PlaySong, 0, 1);
             tlp_Songs.Controls.Add(groupBox_SongDests, 1, 0);
             tlp_Songs.Controls.Add(groupBox1, 0, 0);
             tlp_Songs.Controls.Add(groupBox_SongLocation, 0, 2);
@@ -396,6 +407,17 @@
             tlp_Songs.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tlp_Songs.Size = new Size(333, 302);
             tlp_Songs.TabIndex = 1;
+            // 
+            // btn_PlaySong
+            // 
+            btn_PlaySong.Dock = DockStyle.Fill;
+            btn_PlaySong.Location = new Point(3, 104);
+            btn_PlaySong.Name = "btn_PlaySong";
+            btn_PlaySong.Size = new Size(160, 95);
+            btn_PlaySong.TabIndex = 4;
+            btn_PlaySong.Text = "▶ Play New Song";
+            btn_PlaySong.UseVisualStyleBackColor = true;
+            btn_PlaySong.Click += PlayNewSong_Click;
             // 
             // groupBox_SongDests
             // 
@@ -503,22 +525,24 @@
             // btn_AssignToSong
             // 
             btn_AssignToSong.Dock = DockStyle.Fill;
+            btn_AssignToSong.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             btn_AssignToSong.Location = new Point(3, 136);
             btn_AssignToSong.Name = "btn_AssignToSong";
             btn_AssignToSong.Size = new Size(27, 128);
             btn_AssignToSong.TabIndex = 1;
-            btn_AssignToSong.Text = "<";
+            btn_AssignToSong.Text = "⇐";
             btn_AssignToSong.UseVisualStyleBackColor = true;
             btn_AssignToSong.Click += AssignDestToSong_Click;
             // 
             // btn_AssignToDestination
             // 
             btn_AssignToDestination.Dock = DockStyle.Fill;
+            btn_AssignToDestination.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             btn_AssignToDestination.Location = new Point(3, 3);
             btn_AssignToDestination.Name = "btn_AssignToDestination";
             btn_AssignToDestination.Size = new Size(27, 127);
             btn_AssignToDestination.TabIndex = 0;
-            btn_AssignToDestination.Text = ">";
+            btn_AssignToDestination.Text = "⇒";
             btn_AssignToDestination.UseVisualStyleBackColor = true;
             btn_AssignToDestination.Click += AssignSongToDest_Click;
             // 
@@ -578,6 +602,7 @@
             tableLayoutPanel_Dest.ColumnCount = 2;
             tableLayoutPanel_Dest.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel_Dest.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel_Dest.Controls.Add(btn_PlayDestSong, 0, 3);
             tableLayoutPanel_Dest.Controls.Add(groupBox_DestSongs, 1, 2);
             tableLayoutPanel_Dest.Controls.Add(groupBox3, 0, 1);
             tableLayoutPanel_Dest.Controls.Add(groupBox2, 1, 0);
@@ -588,21 +613,32 @@
             tableLayoutPanel_Dest.Location = new Point(3, 23);
             tableLayoutPanel_Dest.Name = "tableLayoutPanel_Dest";
             tableLayoutPanel_Dest.RowCount = 3;
-            tableLayoutPanel_Dest.RowStyles.Add(new RowStyle(SizeType.Percent, 18.7989559F));
-            tableLayoutPanel_Dest.RowStyles.Add(new RowStyle(SizeType.Percent, 15.9268932F));
-            tableLayoutPanel_Dest.RowStyles.Add(new RowStyle(SizeType.Percent, 65.2741547F));
-            tableLayoutPanel_Dest.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel_Dest.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
+            tableLayoutPanel_Dest.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
+            tableLayoutPanel_Dest.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel_Dest.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel_Dest.Size = new Size(502, 581);
             tableLayoutPanel_Dest.TabIndex = 0;
+            // 
+            // btn_PlayDestSong
+            // 
+            btn_PlayDestSong.Dock = DockStyle.Fill;
+            btn_PlayDestSong.Location = new Point(3, 467);
+            btn_PlayDestSong.Name = "btn_PlayDestSong";
+            btn_PlayDestSong.Size = new Size(245, 111);
+            btn_PlayDestSong.TabIndex = 8;
+            btn_PlayDestSong.Text = "▶ Play Original P5 Track";
+            btn_PlayDestSong.UseVisualStyleBackColor = true;
+            btn_PlayDestSong.Click += PlayOGP5Track_Click;
             // 
             // groupBox_DestSongs
             // 
             groupBox_DestSongs.Controls.Add(listBox_DestinationSongs);
             groupBox_DestSongs.Dock = DockStyle.Fill;
-            groupBox_DestSongs.Location = new Point(254, 197);
+            groupBox_DestSongs.Location = new Point(254, 177);
             groupBox_DestSongs.Name = "groupBox_DestSongs";
             tableLayoutPanel_Dest.SetRowSpan(groupBox_DestSongs, 2);
-            groupBox_DestSongs.Size = new Size(245, 381);
+            groupBox_DestSongs.Size = new Size(245, 401);
             groupBox_DestSongs.TabIndex = 7;
             groupBox_DestSongs.TabStop = false;
             groupBox_DestSongs.Text = "Songs Assigned";
@@ -614,7 +650,7 @@
             listBox_DestinationSongs.FormattingEnabled = true;
             listBox_DestinationSongs.Location = new Point(3, 23);
             listBox_DestinationSongs.Name = "listBox_DestinationSongs";
-            listBox_DestinationSongs.Size = new Size(239, 355);
+            listBox_DestinationSongs.Size = new Size(239, 375);
             listBox_DestinationSongs.TabIndex = 2;
             listBox_DestinationSongs.DoubleClick += DestinationSongs_DoubleClick;
             listBox_DestinationSongs.KeyDown += ListBox_KeyDown;
@@ -623,9 +659,9 @@
             // 
             groupBox3.Controls.Add(num_CueID);
             groupBox3.Dock = DockStyle.Fill;
-            groupBox3.Location = new Point(3, 108);
+            groupBox3.Location = new Point(3, 90);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(245, 83);
+            groupBox3.Size = new Size(245, 81);
             groupBox3.TabIndex = 5;
             groupBox3.TabStop = false;
             groupBox3.Text = "Cue ID";
@@ -647,7 +683,7 @@
             groupBox2.Dock = DockStyle.Fill;
             groupBox2.Location = new Point(254, 3);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(245, 99);
+            groupBox2.Size = new Size(245, 81);
             groupBox2.TabIndex = 3;
             groupBox2.TabStop = false;
             groupBox2.Text = "Costume Name";
@@ -666,7 +702,7 @@
             groupBox_D.Dock = DockStyle.Fill;
             groupBox_D.Location = new Point(3, 3);
             groupBox_D.Name = "groupBox_D";
-            groupBox_D.Size = new Size(245, 99);
+            groupBox_D.Size = new Size(245, 81);
             groupBox_D.TabIndex = 0;
             groupBox_D.TabStop = false;
             groupBox_D.Text = "Destination Name";
@@ -683,9 +719,9 @@
             // 
             groupBox_CostumeBGM.Controls.Add(tlp_CostumeBGM);
             groupBox_CostumeBGM.Dock = DockStyle.Fill;
-            groupBox_CostumeBGM.Location = new Point(3, 197);
+            groupBox_CostumeBGM.Location = new Point(3, 177);
             groupBox_CostumeBGM.Name = "groupBox_CostumeBGM";
-            groupBox_CostumeBGM.Size = new Size(245, 360);
+            groupBox_CostumeBGM.Size = new Size(245, 284);
             groupBox_CostumeBGM.TabIndex = 4;
             groupBox_CostumeBGM.TabStop = false;
             groupBox_CostumeBGM.Text = "Costume BGM";
@@ -708,13 +744,13 @@
             tlp_CostumeBGM.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tlp_CostumeBGM.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tlp_CostumeBGM.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
-            tlp_CostumeBGM.Size = new Size(239, 334);
+            tlp_CostumeBGM.Size = new Size(239, 258);
             tlp_CostumeBGM.TabIndex = 0;
             // 
             // chk_DestVictory
             // 
             chk_DestVictory.AutoSize = true;
-            chk_DestVictory.Location = new Point(3, 267);
+            chk_DestVictory.Location = new Point(3, 207);
             chk_DestVictory.Name = "chk_DestVictory";
             chk_DestVictory.Size = new Size(120, 24);
             chk_DestVictory.TabIndex = 4;
@@ -724,7 +760,7 @@
             // chk_DestTalk
             // 
             chk_DestTalk.AutoSize = true;
-            chk_DestTalk.Location = new Point(3, 201);
+            chk_DestTalk.Location = new Point(3, 156);
             chk_DestTalk.Name = "chk_DestTalk";
             chk_DestTalk.Size = new Size(154, 24);
             chk_DestTalk.TabIndex = 3;
@@ -734,7 +770,7 @@
             // chk_DestPinch
             // 
             chk_DestPinch.AutoSize = true;
-            chk_DestPinch.Location = new Point(3, 135);
+            chk_DestPinch.Location = new Point(3, 105);
             chk_DestPinch.Name = "chk_DestPinch";
             chk_DestPinch.Size = new Size(194, 24);
             chk_DestPinch.TabIndex = 2;
@@ -744,7 +780,7 @@
             // chk_DestAmbush
             // 
             chk_DestAmbush.AutoSize = true;
-            chk_DestAmbush.Location = new Point(3, 69);
+            chk_DestAmbush.Location = new Point(3, 54);
             chk_DestAmbush.Name = "chk_DestAmbush";
             chk_DestAmbush.Size = new Size(190, 24);
             chk_DestAmbush.TabIndex = 1;
@@ -765,9 +801,9 @@
             // 
             groupBox_WaveID.Controls.Add(num_WaveID);
             groupBox_WaveID.Dock = DockStyle.Fill;
-            groupBox_WaveID.Location = new Point(254, 108);
+            groupBox_WaveID.Location = new Point(254, 90);
             groupBox_WaveID.Name = "groupBox_WaveID";
-            groupBox_WaveID.Size = new Size(245, 83);
+            groupBox_WaveID.Size = new Size(245, 81);
             groupBox_WaveID.TabIndex = 6;
             groupBox_WaveID.TabStop = false;
             groupBox_WaveID.Text = "Wave ID";
@@ -902,5 +938,8 @@
         private Button btn_AssignToDestination;
         private GroupBox groupBox_Songs;
         private GroupBox groupBox_Destinations;
+        private Button btn_PlaySong;
+        private Button btn_PlayDestSong;
+        private ToolStripMenuItem setExtractedBGMPathToolStripMenuItem;
     }
 }

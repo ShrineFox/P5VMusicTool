@@ -1,6 +1,7 @@
+using Newtonsoft.Json;
+using System.Diagnostics;
 using System.Drawing.Text;
 using System.Security;
-using Newtonsoft.Json;
 
 namespace P5VMusicTool
 {
@@ -95,16 +96,50 @@ namespace P5VMusicTool
             MessageBox.Show("Songs with battle destinations have been added to the default battle destinations.");
         }
 
-        private void AssignSongToDest_Click(object sender, EventArgs e)
+        private void PlaySongInFoobar(bool isDestination = true)
         {
-            AddSongToSelectedDestination();
+            string foobarPath = "C:\\Program Files\\foobar2000\\foobar2000.exe";
+            if (!File.Exists(foobarPath))
+            {
+                MessageBox.Show("Foobar2000 not found.\r\nPlease install Foobar2000 + vgmstream plugin.");
+                return;
+            }
+
+            string songPath = "";
+            if (isDestination)
+            {
+                if (!Directory.Exists(currentProject.ExtractedBGMPath))
+                {
+                    MessageBox.Show("Extracted BGM path does not exist.\r\nSet the path in File -> Set Extracted BGM Path.");
+                    return;
+                }
+
+                Destination selectedDestination = (Destination)listBox_Destinations.SelectedItem;
+                if (selectedDestination == null) return;
+                songPath = Path.Combine(currentProject.ExtractedBGMPath, selectedDestination.WaveID.ToString("D5") + "_streaming.adx");
+            }
+            else
+            {
+                Song selectedSong = (Song)listBox_Songs.SelectedItem;
+                if (selectedSong == null) return;
+                songPath = selectedSong.Path;
+            }
+
+            if (File.Exists(songPath))
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = foobarPath,
+                    Arguments = $"\"{songPath}\"",
+                    UseShellExecute = true
+                });
+            }
+            else
+            {
+                MessageBox.Show($"Selected song file not found: {songPath}");
+            }
         }
 
-        private void AssignDestToSong_Click(object sender, EventArgs e)
-        {
-            AddDestinationToSelectedSong();
-        }
 
-        
     }
 }
