@@ -122,7 +122,7 @@ namespace P5VMusicTool
             {
                 Song selectedSong = (Song)listBox_Songs.SelectedItem;
                 if (selectedSong == null) return;
-                songPath = selectedSong.Path;
+                songPath = selectedSong.Path.Replace(".\\Music\\", ".\\");
             }
 
             if (File.Exists(songPath))
