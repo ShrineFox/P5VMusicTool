@@ -1,6 +1,7 @@
 using Newtonsoft.Json;
 using System.Diagnostics;
 using System.Drawing.Text;
+using System.Runtime.InteropServices;
 using System.Security;
 
 namespace P5VMusicTool
@@ -133,6 +134,12 @@ namespace P5VMusicTool
                     Arguments = $"\"{songPath}\"",
                     UseShellExecute = true
                 });
+
+                // Return focus to this window after launching foobar2000
+                Thread.Sleep(50);
+                var myWindowHandler = Process.GetCurrentProcess().MainWindowHandle;
+                ShowWindow(myWindowHandler, 5);
+                SetForegroundWindow(myWindowHandler);
             }
             else
             {
@@ -140,6 +147,9 @@ namespace P5VMusicTool
             }
         }
 
-
+        [DllImport("User32")]
+        private static extern int SetForegroundWindow(IntPtr hwnd);
+        [DllImportAttribute("User32.DLL")]
+        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
     }
 }
